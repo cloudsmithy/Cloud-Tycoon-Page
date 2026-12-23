@@ -53,7 +53,7 @@ export default function Navbar() {
 
         <div className="header-actions">
           <LangSwitch className="lang-switch--header" />
-          <a className="icon-btn" href={LINKS.repo} target="_blank" rel="noopener noreferrer" aria-label={t('GitHub 仓库')}>
+          <a className="icon-btn header-github" href={LINKS.repo} target="_blank" rel="noopener noreferrer" aria-label={t('GitHub 仓库')}>
             <GithubMark size={18} />
           </a>
           <a className="btn btn--primary btn--sm header-play" href={L.play} target="_blank" rel="noopener noreferrer">
@@ -75,7 +75,6 @@ export default function Navbar() {
       {open && (
         <nav className="drawer" aria-label={t('移动端导航')}>
           <div className="container">
-            <LangSwitch full className="lang-switch--drawer" />
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}

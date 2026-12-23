@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { ZoomIn } from 'lucide-react'
-import { LANGS, LANG_META, useI18n } from '../i18n'
+import { LANGS, LANG_META, useI18n, type Lang } from '../i18n'
 import { useLightbox, type ZoomImage } from '../lib/lightbox'
 
 /** 区块容器；fill 让它在网格里撑满高度 */
@@ -46,6 +46,18 @@ export function BrandText() {
   )
 }
 
+/** 开发服务器没有 en.html / ja.html，用 ?lang= 切换 */
+const langHref = (l: Lang) => (import.meta.env.DEV ? `?lang=${l}` : LANG_META[l].file)
+
+/** 正在看的小节，切换语言后回到同一处；还在首屏时为空 */
+const currentHash = () => {
+  let id = ''
+  for (const el of document.querySelectorAll<HTMLElement>('main > section[id]')) {
+    if (el.getBoundingClientRect().top <= 160) id = el.id
+  }
+  return id && id !== 'top' ? `#${id}` : ''
+}
+
 /** 语言切换：链到同一目录下的 index.html / en.html / ja.html */
 export function LangSwitch({ full = false, className = '' }: { full?: boolean; className?: string }) {
   const { lang } = useI18n()
@@ -57,7 +69,10 @@ export function LangSwitch({ full = false, className = '' }: { full?: boolean; c
         return (
           <a
             key={l}
-            href={meta.file}
+            href={langHref(l)}
+            onClick={(e) => {
+              e.currentTarget.href = langHref(l) + currentHash()
+            }}
             hrefLang={meta.htmlLang}
             lang={meta.htmlLang}
             className={current ? 'is-active' : undefined}

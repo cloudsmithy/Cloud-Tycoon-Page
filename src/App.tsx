@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Stats from './components/Stats'
@@ -20,6 +21,13 @@ import { VideoProvider } from './lib/video'
 import { LangProvider, translate, type Lang } from './i18n'
 
 export default function App({ lang }: { lang: Lang }) {
+  // 带着小节锚点打开（比如刚切换完语言）时直接定位，不从页顶一路滚下来
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1))
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+    document.documentElement.classList.add('is-ready')
+  }, [])
+
   return (
     <LangProvider lang={lang}>
     <VideoProvider>
