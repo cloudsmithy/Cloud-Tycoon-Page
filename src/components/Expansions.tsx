@@ -1,29 +1,24 @@
-import { ArrowLeftRight, BadgeCheck } from 'lucide-react'
+import { ArrowLeftRight } from 'lucide-react'
 import { CERTS, DLCS, SWITCHES } from '../content'
 import { useI18n } from '../i18n'
-import { Reveal, SectionHeading } from './ui'
+import { Block, SectionHeading } from './ui'
 
 export default function Expansions() {
   const { t, tf, kw } = useI18n()
   return (
-    <section className="section section--soft" id="dlc">
+    <section className="section section--joined" id="dlc">
       <div className="container">
         <SectionHeading
-          eyebrow="Expansions"
           title={t('4 个玩法 DLC，3 个认证题库')}
           lead={t('开局时勾选即可。每个玩法 DLC 都带自己的规则、卡牌和题目；认证题库带错题本和刷题模式。')}
         />
 
         <div className="dlc-grid">
-          {DLCS.map((d, i) => {
-            const Icon = d.icon
+          {DLCS.map((d) => {
             return (
-              <Reveal key={d.name} delay={i * 70} fill>
+              <Block key={d.name} fill>
                 <article className="dlc">
                   <div className="dlc__head">
-                    <span className={`icon-tile tone-${d.tone}`}>
-                      <Icon size={22} aria-hidden="true" />
-                    </span>
                     <h3>{t(d.name)}</h3>
                   </div>
                   <p className="dlc__rule">{kw(t(d.rule))}</p>
@@ -36,7 +31,7 @@ export default function Expansions() {
                     ))}
                   </div>
                 </article>
-              </Reveal>
+              </Block>
             )
           })}
         </div>
@@ -45,12 +40,9 @@ export default function Expansions() {
           {tf('左右滑动，查看 {0} 个玩法 DLC', DLCS.length)}
         </p>
 
-        <Reveal>
+        <Block>
           <div className="certs">
             <div className="certs__intro">
-              <span className="icon-tile tone-blue">
-                <BadgeCheck size={22} aria-hidden="true" />
-              </span>
               <div>
                 <h3>{t('认证题库 DLC')}</h3>
                 <p>{kw(t('原创练习题，按官方考试指南的考点出，解析附官方文档。可以在对局里答，也可以单独开刷题模式。'))}</p>
@@ -69,17 +61,13 @@ export default function Expansions() {
               ))}
             </ul>
           </div>
-        </Reveal>
+        </Block>
 
         <div className="switches">
-          {SWITCHES.map((s, i) => {
-            const Icon = s.icon
+          {SWITCHES.map((s) => {
             return (
-              <Reveal key={s.name} delay={i * 80} fill>
+              <Block key={s.name} fill>
                 <article className="switch-card">
-                  <span className="icon-tile icon-tile--sm tone-orange">
-                    <Icon size={18} aria-hidden="true" />
-                  </span>
                   <div>
                     <h3>
                       {t(s.name)}
@@ -88,7 +76,7 @@ export default function Expansions() {
                     <p>{kw(t(s.desc))}</p>
                   </div>
                 </article>
-              </Reveal>
+              </Block>
             )
           })}
         </div>

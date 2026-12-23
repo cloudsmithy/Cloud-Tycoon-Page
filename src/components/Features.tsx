@@ -1,6 +1,6 @@
 import { FEATURES } from '../content'
 import { useI18n } from '../i18n'
-import { Reveal, SectionHeading } from './ui'
+import { Block, SectionHeading } from './ui'
 
 export default function Features() {
   const { t, kw } = useI18n()
@@ -8,25 +8,18 @@ export default function Features() {
     <section className="section" id="features">
       <div className="container">
         <SectionHeading
-          eyebrow="Gameplay"
-          title={t('不只是掷骰子买地')}
-          lead={t('规则借鉴经典地产桌游的轻松；计费、容灾、故障和账单，都来自云从业者的日常。')}
+          title={t('怎么玩')}
+          lead={t('规则和经典地产桌游差不多，但计费、容灾、故障和账单都照着真实的云来。')}
         />
         <div className="features">
-          {FEATURES.map((f, i) => {
-            const Icon = f.icon
-            return (
-              <Reveal key={f.title} delay={(i % 3) * 80} fill>
-                <article className="feature">
-                  <span className={`icon-tile tone-${f.tone}`}>
-                    <Icon size={22} aria-hidden="true" />
-                  </span>
-                  <h3>{kw(t(f.title))}</h3>
-                  <p>{kw(t(f.desc))}</p>
-                </article>
-              </Reveal>
-            )
-          })}
+          {FEATURES.map((f) => (
+            <Block key={f.title} fill>
+              <article className={`feature tone-${f.tone}`}>
+                <h3>{kw(t(f.title))}</h3>
+                <p>{kw(t(f.desc))}</p>
+              </article>
+            </Block>
+          ))}
         </div>
       </div>
     </section>

@@ -1,15 +1,15 @@
 import { ArrowUpRight, Plus } from 'lucide-react'
 import { FAQ } from '../content'
 import { useI18n } from '../i18n'
-import { Reveal, SectionHeading } from './ui'
+import { Block, SectionHeading } from './ui'
 
 export default function Faq() {
   const { t, kw } = useI18n()
   return (
     <section className="section" id="faq">
       <div className="container faq-wrap">
-        <SectionHeading eyebrow="FAQ" title={t('常见问题')} />
-        <Reveal>
+        <SectionHeading title={t('常见问题')} />
+        <Block>
           <div className="faq">
             {FAQ.map((item) => (
               <details key={item.q} className="faq__item">
@@ -29,7 +29,7 @@ export default function Faq() {
               </details>
             ))}
           </div>
-        </Reveal>
+        </Block>
       </div>
     </section>
   )

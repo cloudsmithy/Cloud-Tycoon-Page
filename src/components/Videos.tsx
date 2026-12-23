@@ -2,7 +2,7 @@ import { ChevronRight, Layers, Play } from 'lucide-react'
 import { VIDEOS, img } from '../content'
 import { useI18n } from '../i18n'
 import { useVideo } from '../lib/video'
-import { Reveal, SectionHeading, ZhOnly } from './ui'
+import { Block, SectionHeading, ZhOnly } from './ui'
 
 export default function Videos() {
   const { t, tf, kw } = useI18n()
@@ -13,13 +13,12 @@ export default function Videos() {
     <section className="section" id="videos">
       <div className="container">
         <SectionHeading
-          eyebrow="Trailer"
-          title={t('三分钟，看一场云上大冒险')}
-          lead={t('序章「韩叔的出师考」拉开大幕，四位 UG 伙伴买服务、搭架构、争夺冠军奖杯，片尾还藏着一个彩蛋。')}
+          title={t('宣传片和玩法讲解')}
+          lead={t('宣传片 3 分 25 秒，从序章「韩叔的出师考」讲起。想直接学规则，看 5 分钟的玩法讲解。')}
         />
 
         <div className="videos">
-          <Reveal>
+          <Block>
             <div className="poster-card">
               <button
                 type="button"
@@ -50,15 +49,13 @@ export default function Videos() {
                 <span className="duration">{trailer.duration}</span>
               </div>
             </div>
-          </Reveal>
+          </Block>
 
           <div className="video-list">
-            {[VIDEOS.teaser, VIDEOS.guide].map((v, i) => (
-              <Reveal key={v.id} delay={i * 80} fill>
+            {[VIDEOS.teaser, VIDEOS.guide].map((v) => (
+              <Block key={v.id} fill>
                 <button type="button" className="video-item" onClick={() => openVideo(v)}>
-                  <span className="video-item__icon tone-orange">
-                    <Play size={18} fill="currentColor" aria-hidden="true" />
-                  </span>
+                  <Play size={18} fill="currentColor" aria-hidden="true" />
                   <span className="video-item__text">
                     <b>
                       {kw(t(v.title))}
@@ -68,13 +65,11 @@ export default function Videos() {
                   </span>
                   <span className="duration">{v.duration}</span>
                 </button>
-              </Reveal>
+              </Block>
             ))}
-            <Reveal delay={160} fill>
+            <Block fill>
               <a className="video-item" href="#modes">
-                <span className="video-item__icon tone-violet">
-                  <Layers size={18} aria-hidden="true" />
-                </span>
+                <Layers size={18} aria-hidden="true" />
                 <span className="video-item__text">
                   <b>
                     {t('6 个模式的玩法讲解')}
@@ -84,7 +79,7 @@ export default function Videos() {
                 </span>
                 <ChevronRight size={18} aria-hidden="true" className="video-item__chev" />
               </a>
-            </Reveal>
+            </Block>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { Play } from 'lucide-react'
 import { LINKS, img, linksFor } from '../content'
 import { useI18n } from '../i18n'
-import { GithubMark, Reveal, Rich } from './ui'
+import { GithubMark, Block, Rich } from './ui'
 
 export default function FinalCta() {
   const { t, kw, lang } = useI18n()
@@ -9,11 +9,11 @@ export default function FinalCta() {
   return (
     <section className="section section--cta">
       <div className="container">
-        <Reveal>
+        <Block>
           <div className="cta-band">
             <div className="cta-band__copy">
-              <h2>{kw(t('准备好成为云上大亨了吗？'))}</h2>
-              <p>{t('打开浏览器，叫上一两位朋友，20 分钟后见分晓。')}</p>
+              <h2>{kw(t('叫上朋友，开一局'))}</h2>
+              <p>{t('浏览器打开就能玩，约 20 分钟一局。')}</p>
               <div className="cta-band__actions">
                 <a className="btn btn--primary btn--lg" href={L.play} target="_blank" rel="noopener noreferrer">
                   <Play size={18} fill="currentColor" aria-hidden="true" />
@@ -51,7 +51,7 @@ export default function FinalCta() {
               aria-hidden="true"
             />
           </div>
-        </Reveal>
+        </Block>
       </div>
     </section>
   )

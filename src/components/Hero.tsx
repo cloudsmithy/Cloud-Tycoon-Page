@@ -1,23 +1,11 @@
-import {
-  ArrowRight,
-  BadgeCheck,
-  CircleCheck,
-  CirclePlay,
-  Clock,
-  Coins,
-  Gift,
-  Globe,
-  MonitorSmartphone,
-  Play,
-  Users,
-} from 'lucide-react'
+import { ArrowRight, CirclePlay, Play } from 'lucide-react'
 import { Fragment } from 'react'
 import { RELEASE, VIDEOS, img, linksFor, shot } from '../content'
 import { useI18n, type Lang } from '../i18n'
 import { useVideo } from '../lib/video'
-import { BrowserFrame, Rich, Zoomable } from './ui'
+import { Rich, Zoomable } from './ui'
 
-/** 大标题：后半段用渐变色 */
+/** 大标题分两段，中间可以换行 */
 const TITLE: Record<Lang, [string, string]> = {
   zh: ['云上', '大亨'],
   en: ['Cloud ', 'Tycoon'],
@@ -33,14 +21,8 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top">
-      <div className="hero__bg" aria-hidden="true" />
       <div className="container hero__grid">
         <div className="hero__copy">
-          <a className="hero__pill" href="#updates">
-            <span className="hero__pill-tag">{RELEASE.version}</span>
-            {kw(t(RELEASE.headline))}
-            <ArrowRight size={14} aria-hidden="true" />
-          </a>
           <p className="hero__kicker">{kw(t('亚马逊云科技 User Group 原创云架构桌游'))}</p>
           <h1 className="hero__title">
             {TITLE[lang][0]}
@@ -69,23 +51,18 @@ export default function Hero() {
 
           <ul className="hero__meta">
             <li>
-              <Users size={16} aria-hidden="true" />
               {t('2–4 人')}
             </li>
             <li>
-              <Clock size={16} aria-hidden="true" />
               {t('约 20 分钟一局')}
             </li>
             <li>
-              <MonitorSmartphone size={16} aria-hidden="true" />
               {t('浏览器即开即玩')}
             </li>
             <li>
-              <BadgeCheck size={16} aria-hidden="true" />
               {t('免费 · 源码公开')}
             </li>
             <li>
-              <Globe size={16} aria-hidden="true" />
               <span>
                 {L.gameLangs.map(([name, href], i) => (
                   <Fragment key={name}>
@@ -117,12 +94,17 @@ export default function Hero() {
               </Rich>
             )}
           </p>
+          <p className="hero__release">
+            <a href="#updates">
+              {RELEASE.version} {kw(t(RELEASE.headline))}
+              <ArrowRight size={14} aria-hidden="true" />
+            </a>
+          </p>
         </div>
 
         <div className="hero__visual">
-          <div className="hero__glow" aria-hidden="true" />
           <Zoomable className="hero__zoom" image={{ src: board, alt: boardAlt, width: 2000, height: 1250 }}>
-            <BrowserFrame src={board} width={2000} height={1250} eager alt={boardAlt} />
+            <img className="shot" src={board} width={2000} height={1250} decoding="async" alt={boardAlt} />
           </Zoomable>
           <img
             className="hero__char hero__char--han"
@@ -140,24 +122,6 @@ export default function Hero() {
             alt=""
             aria-hidden="true"
           />
-          <div className="chip chip--rent" aria-hidden="true">
-            <span className="chip__icon tone-orange">
-              <Coins size={15} />
-            </span>
-            {t('过路费')} <b>+$1036</b>
-          </div>
-          <div className="chip chip--arch" aria-hidden="true">
-            <span className="chip__icon tone-green">
-              <CircleCheck size={15} />
-            </span>
-            {t('架构生效')} · {t('高可用入口')}
-          </div>
-          <div className="chip chip--event" aria-hidden="true">
-            <span className="chip__icon tone-violet">
-              <Gift size={15} />
-            </span>
-            re:Invent · {t('Hackathon 拿了奖')}
-          </div>
         </div>
       </div>
     </section>

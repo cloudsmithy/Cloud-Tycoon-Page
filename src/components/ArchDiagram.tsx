@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { ARCHS, img } from '../content'
 import { useI18n } from '../i18n'
 import { handleTabKeys } from '../lib/hooks'
@@ -54,7 +54,6 @@ export default function ArchDiagram() {
         <p className="arch__desc">{kw(t(arch.desc))}</p>
         {arch.perk && (
           <p className="arch__perk">
-            <Sparkles size={15} aria-hidden="true" />
             <span>
               <b>{t('游戏里：')}</b>
               {kw(t(arch.perk))}

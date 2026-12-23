@@ -3,28 +3,7 @@
  * 数字和规则文字以游戏仓库（README、开局页、规则代码）为准，改游戏规则时同步这里。
  */
 import type { LucideIcon } from 'lucide-react'
-import {
-  Award,
-  BrainCircuit,
-  Earth,
-  Flag,
-  Flame,
-  Gift,
-  GraduationCap,
-  Handshake,
-  Hourglass,
-  Layers,
-  Network,
-  PartyPopper,
-  ReceiptText,
-  Rocket,
-  Scale,
-  ShieldAlert,
-  Sparkles,
-  Sprout,
-  Users,
-  Wallet,
-} from 'lucide-react'
+import { Flame, GraduationCap, Layers, PartyPopper, Scale, Sprout } from 'lucide-react'
 
 export type Tone = 'orange' | 'violet' | 'red' | 'amber' | 'blue' | 'green' | 'pink'
 
@@ -105,11 +84,10 @@ export const shot = (lang: 'zh' | 'en' | 'ja', file: string) => img(lang === 'zh
 export const NAV_ITEMS = [
   { id: 'features', label: '玩法' },
   { id: 'modes', label: '模式' },
-  { id: 'dlc', label: '扩展包' },
+  { id: 'events', label: '活动' },
   { id: 'roles', label: '角色' },
   { id: 'learn', label: '学习中心' },
   { id: 'videos', label: '视频' },
-  { id: 'events', label: '活动' },
   { id: 'faq', label: '常见问题' },
 ] as const
 
@@ -151,7 +129,6 @@ export const STATS = [
 /* ---------- 核心玩法 ---------- */
 
 export interface Feature {
-  icon: LucideIcon
   tone: Tone
   title: string
   desc: string
@@ -159,37 +136,31 @@ export interface Feature {
 
 export const FEATURES: Feature[] = [
   {
-    icon: ReceiptText,
     tone: 'orange',
     title: '按真实特性计费',
     desc: '实例要自己做多 AZ，Serverless 没人用就不花钱，Bedrock 按 token 收费。每块服务都按它的真实特性计费和升级。',
   },
   {
-    icon: Network,
     tone: 'violet',
     title: '组成架构，联合收租',
     desc: '48 种有效架构，很多格子可以二选一。凑齐一套就按整套收过路费，几个架构还能串联收费。',
   },
   {
-    icon: Gift,
     tone: 'pink',
     title: 're:Invent 好运卡',
     desc: '38 张 re:Invent 卡：拿到 Activate Credits、Hackathon 拿奖、考过认证……再加 30 张 Health 事件卡考验架构功底，每张都附一条知识点。',
   },
   {
-    icon: Sparkles,
     tone: 'amber',
     title: '一局一次的翻盘技',
     desc: '总资产跌破开局资金一半时发动专属技能，再「战略并购」最强对手的一块服务。模拟里翻盘率约 12%。',
   },
   {
-    icon: Users,
     tone: 'blue',
     title: '同屏、联机、观战',
     desc: '一台电脑 2–4 人轮流玩，或者各用各的电脑、手机联机，画面实时同步。人数不够就加电脑玩家。',
   },
   {
-    icon: GraduationCap,
     tone: 'green',
     title: '边玩边答题',
     desc: '开启后，买服务、付过路费时答对就有折扣。共 242 道知识题，含 CLF、SAA、AIF 三个认证题库。',
@@ -200,7 +171,6 @@ export const FEATURES: Feature[] = [
 
 export interface ShowcaseRow {
   id: 'deed' | 'cards' | 'arch' | 'setup'
-  eyebrow: string
   title: string
   text: string
   points?: string[]
@@ -209,8 +179,7 @@ export interface ShowcaseRow {
 export const SHOWCASE: ShowcaseRow[] = [
   {
     id: 'deed',
-    eyebrow: 'Service Card',
-    title: '每块服务，都按它真实的样子计费',
+    title: '服务卡：计费方式和真实服务一样',
     text: '点开任意格子就是一张服务卡：它是什么、常用来做什么、升级路线、过路费和运行费，还有它能参与的有效架构。',
     points: [
       'EC2 买来只在一个 AZ，升到第 2 级「跨 AZ Auto Scaling」才算多 AZ',
@@ -220,8 +189,7 @@ export const SHOWCASE: ShowcaseRow[] = [
   },
   {
     id: 'cards',
-    eyebrow: 'Event Cards',
-    title: '每抽一张卡，都是一次云上好运',
+    title: '事件卡：每张附一条知识点',
     text: '38 张 re:Invent 卡带来惊喜和奖励，30 张 Health 事件卡考验你的架构功底；4 个玩法 DLC 和代理商模式全开时一共 95 张，每张都附一条知识点。',
     points: [
       '拿到 Activate 创业扶持 Credits：每有一个生效的架构，再多领 $50',
@@ -231,14 +199,12 @@ export const SHOWCASE: ShowcaseRow[] = [
   },
   {
     id: 'arch',
-    eyebrow: 'Architectures',
     title: '把服务组成架构，联合收过路费',
     text: '游戏里有 48 种真实的云架构，很多格子可以二选一。凑齐一套就按整套收费，几个架构还能串联收费。',
   },
   {
     id: 'setup',
-    eyebrow: 'Game Setup',
-    title: '五步设置，马上开局',
+    title: '开局只要五步',
     text: '选好人数、难度和胜利条件就能开打，需要的话再开联机和 DLC；还没想好，就先点「先看玩法」。',
     points: [
       '人数不够，勾上「电脑」加电脑玩家',
@@ -435,9 +401,9 @@ export const MODES: Mode[] = [
 ]
 
 export const WIN_CONDITIONS = [
-  { icon: Award, title: 'Well-Architected', desc: '谁先凑齐六大支柱谁赢；难度越高，每条支柱要的分越多。' },
-  { icon: Flag, title: '轮数上限', desc: '打满设定的轮数（默认 15 轮），按估值排名。' },
-  { icon: Hourglass, title: '限时', desc: '时间到了按估值算分，活动现场方便控时。' },
+  { title: 'Well-Architected', desc: '谁先凑齐六大支柱谁赢；难度越高，每条支柱要的分越多。' },
+  { title: '轮数上限', desc: '打满设定的轮数（默认 15 轮），按估值排名。' },
+  { title: '限时', desc: '时间到了按估值算分，活动现场方便控时。' },
 ]
 
 export const WIN_NOTE = '胜利条件可以多选，谁先达成谁赢；只剩一人没破产也直接获胜。'
@@ -446,29 +412,21 @@ export const WIN_NOTE = '胜利条件可以多选，谁先达成谁赢；只剩�
 
 export const DLCS = [
   {
-    icon: BrainCircuit,
-    tone: 'violet' as Tone,
     name: 'GenAI 浪潮',
     rule: 'AI 组过路费 ×1.5；多 2 张 Health 卡、3 张 re:Invent 卡、6 道 AI 题。',
     cards: ['Bedrock 上了新模型', '拿到生成式 AI 创新中心支持', 'AI Agent 上线'],
   },
   {
-    icon: ShieldAlert,
-    tone: 'red' as Tone,
     name: '安全攻防',
     rule: 'FIS 攻击打 8 折；安全组过路费 ×1.3；多 3 张 Health 卡、2 张 re:Invent 卡、4 道安全题。',
     cards: ['通过了安全合规审计', 'Security Hub CSPM 全绿'],
   },
   {
-    icon: Wallet,
-    tone: 'green' as Tone,
     name: 'FinOps 账单大战',
     rule: '所有运行费 ×1.5；任何难度都能签 Savings Plans / RI；多 2 张 Health 卡、2 张 re:Invent 卡、4 道成本题。',
     cards: ['成本异常检测发现一笔浪费', 'Compute Optimizer 建议降配'],
   },
   {
-    icon: Earth,
-    tone: 'blue' as Tone,
     name: '全球出海',
     rule: '有多区域功能的服务过路费再 +30%；多 2 张 Health 卡、2 张 re:Invent 卡、4 道全球化题。',
     cards: ['新 Region 开服', '入选海外市场加速计划'],
@@ -483,12 +441,10 @@ export const CERTS = [
 
 export const SWITCHES = [
   {
-    icon: Rocket,
     name: '高速部署',
     desc: '部署点数 0–12，每回合 +1，攒够点数就能发动 12 种技能；点数越高技能越强，12 点能让对手的服务暂停营业 2 回合。',
   },
   {
-    icon: Handshake,
     name: '代理商模式',
     desc: '座位可以当代理商（不超过一半）：落在空地上按进货价 5 折占地，客户落在代理商的地上可以从他手里买；另加 3 张 Health 卡、6 张 re:Invent 卡。',
   },
@@ -558,10 +514,27 @@ export const SVC_ICONS = ['s3', 'lambda', 'ec2', 'dynamodb', 'cloudfront', 'apig
 
 /* ---------- 活动 ---------- */
 
-/** 云上大亨亮相过的活动，按时间先后排列；有回放、照片时可以再补链接 */
-export const RECENT_EVENTS = [
+export interface RecentEvent {
+  date: string
+  weekday: string
+  title: string
+  place: string
+  online: boolean
+}
+
+/** 云上大亨亮相过的活动，页面上自动按日期从新到旧排；有回放时可以再补链接 */
+export const RECENT_EVENTS: RecentEvent[] = [
   { date: '2026-11-13', weekday: '周五', title: 'UG 线上直播小组', place: '线上直播', online: true },
   { date: '2026-11-14', weekday: '周六', title: '东京 UG 介绍', place: '东京', online: false },
+  { date: '2026-12-19', weekday: '周六', title: '广州 Community Day', place: '广州', online: false },
+]
+
+/** 线下活动照，不对应具体场次。src 是小图，full 是点击放大后的大图，都放在 public/images/events/ */
+export const EVENT_PHOTOS = [
+  { src: 'events/photo-1-sm.webp', full: 'events/photo-1.webp', alt: '线下活动现场：大家在「云上大亨」工作坊里边玩边讨论', width: 1600, height: 1066 },
+  { src: 'events/photo-2-sm.webp', full: 'events/photo-2.webp', alt: '线下活动现场：几桌人对着电脑开局', width: 1600, height: 1067 },
+  { src: 'events/photo-3-sm.webp', full: 'events/photo-3.webp', alt: '线下活动现场：大家围着电脑玩云上大亨', width: 1600, height: 1066 },
+  { src: 'events/photo-4-sm.webp', full: 'events/photo-4.webp', alt: '线下活动现场：工作人员在旁边看大家玩', width: 1600, height: 1068 },
 ]
 
 
@@ -584,14 +557,8 @@ export const RELEASE = {
   headline: '第十六轮更新：受邀观战、联机鉴权',
 }
 
-export const CHANGELOG_ROUNDS = 16
-
-export const CHANGELOG = [
-  { round: '第十六轮', date: '11-11～13', title: '受邀观战、联机鉴权、棋盘对齐、下线改规则', latest: true },
-  { round: '第十五轮', date: '11-10', title: '英文版、日文版、语言菜单、老板键、版本号' },
-  { round: '第十四轮', date: '11-10', title: '免责声明、搜索、矮窗口布局' },
-  { round: '第十三轮', date: '11-08～09', title: '官方分类色组、Cognito、更多架构、讲解和知识点页' },
-]
+/** 页面只展示最新一轮，历史见更新说明 */
+export const LATEST_UPDATE = { round: '第十六轮', date: '11-11～13', title: '受邀观战、联机鉴权、棋盘对齐、下线改规则' }
 
 /* ---------- 作者寄语（摘自游戏仓库 README） ---------- */
 

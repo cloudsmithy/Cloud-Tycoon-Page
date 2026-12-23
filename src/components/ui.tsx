@@ -1,77 +1,21 @@
-import { useId, type CSSProperties, type ReactNode } from 'react'
-import { Lock, ZoomIn } from 'lucide-react'
+import { type ReactNode } from 'react'
+import { ZoomIn } from 'lucide-react'
 import { LANGS, LANG_META, useI18n } from '../i18n'
-import { useReveal } from '../lib/hooks'
 import { useLightbox, type ZoomImage } from '../lib/lightbox'
 
-/** 滚动淡入容器；fill 让它在网格里撑满高度 */
-export function Reveal({
-  children,
-  delay = 0,
-  className = '',
-  fill = false,
-}: {
-  children: ReactNode
-  delay?: number
-  className?: string
-  fill?: boolean
-}) {
-  const { ref, phase } = useReveal<HTMLDivElement>()
-  const classes = ['reveal', fill && 'reveal--fill', phase !== 'idle' && `is-${phase}`, className]
-    .filter(Boolean)
-    .join(' ')
-  const style: CSSProperties | undefined = phase === 'shown' && delay ? { transitionDelay: `${delay}ms` } : undefined
-  return (
-    <div ref={ref} className={classes} style={style}>
-      {children}
-    </div>
-  )
+/** 区块容器；fill 让它在网格里撑满高度 */
+export function Block({ children, className = '', fill = false }: { children: ReactNode; className?: string; fill?: boolean }) {
+  return <div className={[fill && 'fill', className].filter(Boolean).join(' ') || undefined}>{children}</div>
 }
 
 /** 小节标题。传进来的文字已经翻译好，这里只处理英文词组不拆行 */
-export function SectionHeading({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
+export function SectionHeading({ title, lead }: { title: string; lead?: string }) {
   const { kw } = useI18n()
   return (
-    <Reveal className="section-head">
-      <p className="eyebrow">{eyebrow}</p>
+    <Block className="section-head">
       <h2>{kw(title)}</h2>
       {lead && <p className="lead">{kw(lead)}</p>}
-    </Reveal>
-  )
-}
-
-/** 浏览器窗口外框，用来放游戏截图 */
-export function BrowserFrame({
-  src,
-  alt,
-  width,
-  height,
-  url = 'aws-game.usergroup.cn',
-  eager = false,
-}: {
-  src: string
-  alt: string
-  width: number
-  height: number
-  url?: string
-  eager?: boolean
-}) {
-  return (
-    <figure className="frame">
-      <div className="frame__bar" aria-hidden="true">
-        <span className="frame__dots">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span className="frame__url">
-          <Lock size={11} />
-          {url}
-        </span>
-        <span className="frame__spacer" />
-      </div>
-      <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-    </figure>
+    </Block>
   )
 }
 
@@ -147,16 +91,9 @@ export function Rich({ text, children }: { text: string; children: ReactNode }) 
 }
 
 export function LogoMark({ size = 32 }: { size?: number }) {
-  const id = `logo-${useId().replace(/:/g, '')}`
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="logo-mark">
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffb547" />
-          <stop offset="1" stopColor="#ff6a00" />
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="15" fill={`url(#${id})`} />
+      <rect width="64" height="64" rx="8" fill="#ff9900" />
       <path
         transform="translate(12 13) scale(1.6667)"
         d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"

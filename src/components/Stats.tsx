@@ -1,12 +1,10 @@
 import { STATS } from '../content'
 import { useI18n } from '../i18n'
-import { useCountUp } from '../lib/hooks'
 
 function Stat({ value, label }: { value: number; label: string }) {
-  const { ref, value: shown } = useCountUp<HTMLDivElement>(value)
   return (
-    <div className="stat" ref={ref}>
-      <span className="stat__num">{shown}</span>
+    <div className="stat">
+      <span className="stat__num">{value}</span>
       <span className="stat__label">{label}</span>
     </div>
   )

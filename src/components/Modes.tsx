@@ -4,7 +4,7 @@ import { MODES, WIN_CONDITIONS, WIN_NOTE, linksFor } from '../content'
 import { useI18n } from '../i18n'
 import { handleTabKeys } from '../lib/hooks'
 import { useVideo } from '../lib/video'
-import { Reveal, SectionHeading } from './ui'
+import { Block, SectionHeading } from './ui'
 
 const DEFAULT_MODE = MODES.findIndex((m) => m.id === 'standard')
 
@@ -14,18 +14,16 @@ export default function Modes() {
   const [index, setIndex] = useState(DEFAULT_MODE)
   const openVideo = useVideo()
   const mode = MODES[index]
-  const Icon = mode.icon
 
   return (
     <section className="section" id="modes">
       <div className="container">
         <SectionHeading
-          eyebrow="Modes"
-          title={t('6 种模式，从聚会暖场到地狱难度')}
+          title={t('6 种模式')}
           lead={t('默认打满 15 轮按估值排名，约 20 分钟一局。每个模式都配了一段一两分钟的玩法讲解。')}
         />
 
-        <Reveal>
+        <Block>
           <div className="modes">
             <div className="modes__list" role="tablist" aria-label={t('游戏模式')} aria-orientation="vertical">
               {MODES.map((m, i) => {
@@ -43,9 +41,7 @@ export default function Modes() {
                     onClick={() => setIndex(i)}
                     onKeyDown={(e) => handleTabKeys(e, i, MODES.length, setIndex)}
                   >
-                    <span className={`icon-tile icon-tile--sm tone-${m.tone}`}>
-                      <TabIcon size={18} aria-hidden="true" />
-                    </span>
+                    <TabIcon size={20} aria-hidden="true" />
                     <span className="mode-tab__text">
                       <b>{t(m.name)}</b>
                       <small>{t(m.tag)}</small>
@@ -62,9 +58,6 @@ export default function Modes() {
               aria-labelledby={`mode-tab-${mode.id}`}
             >
               <div className="mode-panel__head">
-                <span className={`icon-tile tone-${mode.tone}`}>
-                  <Icon size={24} aria-hidden="true" />
-                </span>
                 <div>
                   <h3>{t(mode.name)}</h3>
                   <span className="mode-badge">{t(mode.tag)}</span>
@@ -107,23 +100,19 @@ export default function Modes() {
               </div>
             </div>
           </div>
-        </Reveal>
+        </Block>
 
         <div className="wins">
-          {WIN_CONDITIONS.map((w, i) => {
-            const WinIcon = w.icon
+          {WIN_CONDITIONS.map((w) => {
             return (
-              <Reveal key={w.title} delay={i * 80} fill>
+              <Block key={w.title} fill>
                 <div className="win">
-                  <span className="icon-tile icon-tile--sm tone-amber">
-                    <WinIcon size={18} aria-hidden="true" />
-                  </span>
                   <div>
                     <h4>{t(w.title)}</h4>
                     <p>{kw(t(w.desc))}</p>
                   </div>
                 </div>
-              </Reveal>
+              </Block>
             )
           })}
         </div>

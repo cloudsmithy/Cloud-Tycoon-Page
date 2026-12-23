@@ -40,7 +40,7 @@ Cloudflare 项目设置：生产分支 `master`，构建命令 `npm run build`�
 | `src/content.ts` | 全站文案、链接和数据（数字以游戏仓库为准） |
 | `src/i18n/` | 翻译函数、英文和日文译文、各语言的 `<head>` |
 | `src/components/` | 各个区块组件 |
-| `src/lib/` | 滚动动效、数字滚动、视频弹窗 |
+| `src/lib/` | 滚动状态、选项卡键盘操作、看图和视频弹窗 |
 | `src/styles/site.css` | 全站样式 |
 | `scripts/prerender.mjs` | 构建后把首页渲染成中文、英文、日文三份静态 HTML，并报告漏译 |
 | `public/images/shots/` | 游戏真实截图（浅色模式；`en/`、`ja/` 是对应语言的界面） |

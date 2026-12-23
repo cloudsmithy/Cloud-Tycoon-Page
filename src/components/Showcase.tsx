@@ -1,8 +1,7 @@
-import { Check } from 'lucide-react'
 import { ARCH_CATEGORIES, SHOWCASE, shot, type ShowcaseRow } from '../content'
 import { useI18n } from '../i18n'
 import ArchDiagram from './ArchDiagram'
-import { Reveal, SectionHeading, Zoomable } from './ui'
+import { Block, SectionHeading, Zoomable } from './ui'
 
 const CARDS = [
   { cls: 'fan__card--a', file: 'card-share', alt: 're:Invent 卡「技术分享会」：每位其他玩家讲一个亚马逊云科技知识点' },
@@ -24,7 +23,7 @@ function Visual({ id }: { id: ShowcaseRow['id'] }) {
   const { t, lang } = useI18n()
   if (id === 'deed') {
     return (
-      <div className="stage tone-orange">
+      <div className="stage">
         <Shot
           file="deed"
           alt={t('EC2 服务卡：是什么、常用来做什么、当前级别、过路费、每圈运行费和关联的有效架构')}
@@ -37,7 +36,7 @@ function Visual({ id }: { id: ShowcaseRow['id'] }) {
   }
   if (id === 'cards') {
     return (
-      <div className="stage tone-pink">
+      <div className="stage">
         <div className="fan">
           {CARDS.map((c) => {
             const src = shot(lang, `${c.file}.webp`)
@@ -54,13 +53,13 @@ function Visual({ id }: { id: ShowcaseRow['id'] }) {
   }
   if (id === 'arch') {
     return (
-      <div className="stage tone-violet">
+      <div className="stage">
         <ArchDiagram />
       </div>
     )
   }
   return (
-    <div className="stage tone-blue">
+    <div className="stage">
       <Shot
         file="setup"
         alt={t('开局设置：UG 活动局一键开局，选择玩家人数、难度模式和胜利条件')}
@@ -78,27 +77,22 @@ export default function Showcase() {
     <section className="section section--soft" id="showcase">
       <div className="container">
         <SectionHeading
-          eyebrow="Inside the game"
-          title={t('在游戏里，你会遇到这些')}
+          title={t('游戏画面')}
           lead={t('服务卡、事件卡和开局设置都是游戏里的真实画面。')}
         />
         <div className="showcase">
           {SHOWCASE.map((row, i) => (
             <div key={row.id} className={`show-row${i % 2 ? ' show-row--reverse' : ''}`}>
-              <Reveal className="show-row__visual">
+              <Block className="show-row__visual">
                 <Visual id={row.id} />
-              </Reveal>
-              <Reveal className="show-row__copy" delay={100}>
-                <p className="eyebrow">{row.eyebrow}</p>
+              </Block>
+              <Block className="show-row__copy">
                 <h3>{kw(t(row.title))}</h3>
                 <p className="show-row__text">{kw(t(row.text))}</p>
                 {row.points && (
                   <ul className="checklist">
                     {row.points.map((p) => (
-                      <li key={p}>
-                        <Check size={14} strokeWidth={3} aria-hidden="true" />
-                        <span>{kw(t(p))}</span>
-                      </li>
+                      <li key={p}>{kw(t(p))}</li>
                     ))}
                   </ul>
                 )}
@@ -112,7 +106,7 @@ export default function Showcase() {
                     ))}
                   </ul>
                 )}
-              </Reveal>
+              </Block>
             </div>
           ))}
         </div>

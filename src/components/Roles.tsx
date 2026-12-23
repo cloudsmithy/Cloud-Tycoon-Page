@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { ArrowLeftRight, ChevronDown, Zap } from 'lucide-react'
+import { ArrowLeftRight, ChevronDown } from 'lucide-react'
 import { PARTNERS, ROLES, img, type Role } from '../content'
 import { useI18n } from '../i18n'
-import { Reveal, SectionHeading } from './ui'
+import { Block, SectionHeading } from './ui'
 
 type Filter = 'all' | Role['type']
 
@@ -28,12 +28,11 @@ export default function Roles() {
     <section className="section" id="roles">
       <div className="container">
         <SectionHeading
-          eyebrow="Characters"
-          title={t('15 个角色，每个都藏着一张翻盘牌')}
+          title={t('15 个角色')}
           lead={t('12 个客户角色和 3 个代理商，各有专长和短板。总资产跌破开局资金一半时，可以发动一次专属技能。')}
         />
 
-        <Reveal>
+        <Block>
           <div className="partners">
             <div className="partners__art">
               {PARTNERS.map((p) => (
@@ -52,7 +51,7 @@ export default function Roles() {
             </div>
             <p className="partners__note">{kw(t('棋子立牌是 User Group 活动里的四位伙伴，每局随机分给各个座位。'))}</p>
           </div>
-        </Reveal>
+        </Block>
 
         <div className="roles-toolbar">
           <div className="filter" role="group" aria-label={t('筛选角色')}>
@@ -80,13 +79,12 @@ export default function Roles() {
             <li key={r.name} className={`role${collapsible && !expanded && i >= PREVIEW ? ' is-folded' : ''}`}>
               <div className="role__head">
                 <h3>{t(r.name)}</h3>
-                <span className={`role__type role__type--${r.type}`}>{r.type === 'agent' ? t('代理商') : t('客户')}</span>
+                <span className="role__type">{r.type === 'agent' ? t('代理商') : t('客户')}</span>
               </div>
               <p className="role__perk">{kw(t(r.perk))}</p>
               <div className="role__skill">
                 <div className="role__skill-inner">
                   <span className="role__skill-label">
-                    <Zap size={13} aria-hidden="true" />
                     {t('翻盘技能')}
                   </span>
                   <b>{t(r.skill)}</b>

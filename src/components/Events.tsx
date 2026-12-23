@@ -1,19 +1,14 @@
 import {
   ArrowUpRight,
-  CalendarDays,
   FileText,
   Globe,
   MapPin,
-  PartyPopper,
-  Presentation,
   Printer,
   Radio,
-  Timer,
-  Users,
 } from 'lucide-react'
-import { HANDBOOKS, LINKS, RECENT_EVENTS, UG_PRESET, handbookUrl, linksFor } from '../content'
+import { EVENT_PHOTOS, HANDBOOKS, LINKS, RECENT_EVENTS, UG_PRESET, handbookUrl, img, linksFor } from '../content'
 import { useI18n, type Lang } from '../i18n'
-import { Reveal, SectionHeading, ZhOnly } from './ui'
+import { Block, SectionHeading, ZhOnly, Zoomable } from './ui'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
@@ -23,6 +18,9 @@ const monthDay = (iso: string, lang: Lang) => {
   return lang === 'en' ? `${MONTHS[m - 1]} ${d}` : `${m}月${d}日`
 }
 
+/** 最新的排最前 */
+const EVENTS = [...RECENT_EVENTS].sort((a, b) => b.date.localeCompare(a.date))
+
 export default function Events() {
   const { t, kw, lang } = useI18n()
   const L = linksFor(lang)
@@ -31,19 +29,17 @@ export default function Events() {
     <section className="section section--soft" id="events">
       <div className="container">
         <SectionHeading
-          eyebrow="Community"
-          title={t('带去你的 User Group 活动')}
+          title={t('User Group 活动')}
           lead={t('线上联机、线下开黑都合适。开局页有专门给活动准备的「UG 活动局」，仓库里还有整套活动手册和实体版打印文件。')}
         />
 
-        <Reveal>
+        <div className="community">
           <div className="recent">
             <h3 className="recent__title">
-              <CalendarDays size={18} aria-hidden="true" />
               {t('近期活动')}
             </h3>
             <ol className="recent__list">
-              {RECENT_EVENTS.map((e) => {
+              {EVENTS.map((e) => {
                 const PlaceIcon = e.online ? Radio : MapPin
                 return (
                   <li key={e.date + e.title} className="recent__item">
@@ -56,42 +52,39 @@ export default function Events() {
                       <span>
                         <PlaceIcon size={13} aria-hidden="true" />
                         {t(e.place)}
-                        <em className="recent__status-inline">{t(' · 已举办')}</em>
                       </span>
                     </div>
-                    <span className="recent__status" aria-hidden="true">
-                      {t('已举办')}
-                    </span>
                   </li>
                 )
               })}
             </ol>
           </div>
-        </Reveal>
+
+          <div className="photos">
+            {EVENT_PHOTOS.map((p) => (
+              <Zoomable key={p.src} image={{ src: img(p.full), alt: t(p.alt), width: p.width, height: p.height }}>
+                <img
+                  src={img(p.src)}
+                  srcSet={`${img(p.src)} 640w, ${img(p.full)} 1600w`}
+                  sizes="(max-width: 960px) 50vw, 280px"
+                  width={640}
+                  height={427}
+                  loading="lazy"
+                  decoding="async"
+                  alt={t(p.alt)}
+                />
+              </Zoomable>
+            ))}
+          </div>
+        </div>
 
         <div className="events">
-          <Reveal fill>
+          <Block>
             <div className="ug-card">
-              <span className="ug-card__badge">
-                <Presentation size={15} aria-hidden="true" />
-                {t('开局页一键开局')}
-              </span>
-              <h3>{t('UG 活动局')}</h3>
-              <p>{kw(t(UG_PRESET))}</p>
-              <ul className="ug-card__facts">
-                <li>
-                  <PartyPopper aria-hidden="true" />
-                  {t('娱乐模式 + 边玩边答题')}
-                </li>
-                <li>
-                  <Timer aria-hidden="true" />
-                  {t('12 轮或 30 分钟，先到为准')}
-                </li>
-                <li>
-                  <Users aria-hidden="true" />
-                  {t('4 人一桌')}
-                </li>
-              </ul>
+              <div>
+                <h3>{t('UG 活动局')}</h3>
+                <p>{kw(t(UG_PRESET))}</p>
+              </div>
               <div className="ug-card__actions">
                 <a className="btn btn--primary" href={L.play} target="_blank" rel="noopener noreferrer">
                   {t('打开游戏开局页')}
@@ -99,9 +92,9 @@ export default function Events() {
                 </a>
               </div>
             </div>
-          </Reveal>
+          </Block>
 
-          <Reveal fill delay={90}>
+          <Block>
             <div className="handbooks">
               <div className="handbooks__head">
                 <h3>{t('常用手册（PDF）')}</h3>
@@ -145,7 +138,7 @@ export default function Events() {
                 })}
               </ol>
             </div>
-          </Reveal>
+          </Block>
         </div>
       </div>
     </section>

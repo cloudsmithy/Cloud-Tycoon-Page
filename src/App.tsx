@@ -35,10 +35,10 @@ export default function App({ lang }: { lang: Lang }) {
         <Showcase />
         <Modes />
         <Expansions />
+        <Events />
         <Roles />
         <Learn />
         <Videos />
-        <Events />
         <AuthorNote />
         <Changelog />
         <Faq />
